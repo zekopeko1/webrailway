@@ -1,0 +1,177 @@
+:root {
+    /* Definicije boja za svih 20 žanrova */
+    --color-pop: #e74c3c;
+    --color-hardrock: #34495e;
+    --color-rock: #3498db;
+    --color-hiphop: #f1c40f;
+    --color-funk: #e67e22;
+    --color-numetal: #95a5a6;
+    --color-softrock: #5dade2;
+    --color-synthwave: #9b59b6;
+    --color-edm: #1abc9c;
+    --color-grunge: #7f8c8d;
+    --color-garagerock: #d35400;
+    --color-house: #2c3e50;
+    --color-funkrock: #2ecc71;
+    --color-discopop: #fd79a8;
+    --color-jazz: #ffeaa7;
+    --color-rb: #a29bfe;
+    --color-soul: #e84393;
+    --color-indierock: #00cec9;
+    --color-electropop: #6c5ce7;
+    --color-thrashmetal: #2d3436;
+    --color-unknown: #b2bec3; 
+}
+
+/* Omotač stranice */
+.chart-wrapper {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.chart-wrapper h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+/* Stupčasti grafikon (Desktop) */
+.bar-chart {
+    display: block;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.bar {
+    height: var(--bar-height, 40px);
+    width: 0;
+    margin: var(--bar-gap, 8px) 0;
+    border-radius: 5px;
+    color: #ffffff; 
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9); 
+    font-weight: bold;
+    padding-left: 15px;
+    display: flex;
+    align-items: center;
+    animation: grow 1s ease forwards;
+    white-space: nowrap;
+    background-color: var(--color-unknown); 
+}
+
+@keyframes grow {
+    from { width: 0; }
+    to { width: calc(var(--value) * var(--bar-width-multiplier, 40px)); }
+}
+
+/* Mapiranje klasa na CSS varijable boja */
+.pop { background-color: var(--color-pop) !important; }
+.hardrock { background-color: var(--color-hardrock) !important; }
+.rock { background-color: var(--color-rock) !important; }
+.hiphop { background-color: var(--color-hiphop) !important; }
+.funk { background-color: var(--color-funk) !important; }
+.numetal { background-color: var(--color-numetal) !important; }
+.softrock { background-color: var(--color-softrock) !important; }
+.synthwave { background-color: var(--color-synthwave) !important; }
+.edm { background-color: var(--color-edm) !important; }
+.grunge { background-color: var(--color-grunge) !important; }
+.garagerock { background-color: var(--color-garagerock) !important; }
+.house { background-color: var(--color-house) !important; }
+.funkrock { background-color: var(--color-funkrock) !important; }
+.discopop { background-color: var(--color-discopop) !important; }
+.jazz { background-color: var(--color-jazz) !important; }
+.rb { background-color: var(--color-rb) !important; }
+.soul { background-color: var(--color-soul) !important; }
+.indierock { background-color: var(--color-indierock) !important; }
+.electropop { background-color: var(--color-electropop) !important; }
+.thrashmetal { background-color: var(--color-thrashmetal) !important; }
+.unknown { background-color: var(--color-unknown) !important; }
+
+/* Kockice u legendi */
+.legend-color.pop { background-color: var(--color-pop); }
+.legend-color.hardrock { background-color: var(--color-hardrock); }
+.legend-color.rock { background-color: var(--color-rock); }
+.legend-color.hiphop { background-color: var(--color-hiphop); }
+.legend-color.funk { background-color: var(--color-funk); }
+.legend-color.numetal { background-color: var(--color-numetal); }
+.legend-color.softrock { background-color: var(--color-softrock); }
+.legend-color.synthwave { background-color: var(--color-synthwave); }
+.legend-color.edm { background-color: var(--color-edm); }
+.legend-color.grunge { background-color: var(--color-grunge); }
+.legend-color.garagerock { background-color: var(--color-garagerock); }
+.legend-color.house { background-color: var(--color-house); }
+.legend-color.funkrock { background-color: var(--color-funkrock); }
+.legend-color.discopop { background-color: var(--color-discopop); }
+.legend-color.jazz { background-color: var(--color-jazz); }
+.legend-color.rb { background-color: var(--color-rb); }
+.legend-color.soul { background-color: var(--color-soul); }
+.legend-color.indierock { background-color: var(--color-indierock); }
+.legend-color.electropop { background-color: var(--color-electropop); }
+.legend-color.thrashmetal { background-color: var(--color-thrashmetal); }
+.legend-color.unknown { background-color: var(--color-unknown); }
+
+/* Kružni grafikon kontejner (Mobiteli) */
+.pie-container {
+    display: none;
+}
+
+/* RESPONSIVE DESIGN (Mobiteli) */
+@media (max-width: 768px) {
+    .bar-chart { 
+        display: none; 
+    }
+
+    .pie-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 20px auto;
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+
+    .pie-chart {
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        animation: pie-appear 1s ease forwards;
+    }
+
+    @keyframes pie-appear {
+        from { transform: scale(0); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Legenda ispod grafikona */
+    .pie-legend {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        font-size: 14px;
+        width: 100%;
+    }
+
+    .pie-legend div {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        color: #2c3e50; 
+    }
+
+    .legend-color {
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+        display: inline-block;
+    }
+}

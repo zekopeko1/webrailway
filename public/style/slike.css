@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css?family=Abel');
+
+body {
+  font-family: 'Abel', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  font-weight: 100;
+  font-size: 40px;
+  text-align: center;
+  margin-top: 30px;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+a.image-popup-vertical-fit {
+  cursor: -webkit-zoom-in;
+  cursor: zoom-in;
+}
+
+.img-gallery-magnific {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 50px;
+}
+
+.magnific-img {
+  width: 30%;
+  min-width: 250px;
+  position: relative;
+  overflow: visible;
+  z-index: 1;
+}
+
+/* Osigurava da se cijeli kontejner podigne iznad ostalih kad je miš iznad njega */
+.magnific-img:hover {
+  z-index: 10;
+}
+
+.magnific-img img {
+  width: 100%;
+  height: 250px; /* Postavljena fiksna visina za urednost galerije */
+  object-fit: cover; /* Sprečava rastezanje slika */
+  border-radius: 10px;
+  border: 3px solid #444;
+  transition: all 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover efekt iz tvog predloška */
+.magnific-img img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+/* NASLOV */
+.galerija h1 {
+  color: darkblue;
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* LIGHTBOX (Bez JavaScripta - popravljen z-index) */
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 9999; /* Podignuto na vrh kako bi prekrilo navigaciju */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 80%;
+  border-radius: 10px;
+  border: 3px solid #fff; /* Dodan bijeli okvir za bolji kontrast */
+}
+
+.lightbox:target {
+  display: flex;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: white;
+  font-size: 40px;
+  text-decoration: none;
+  font-family: sans-serif;
+}
+
+.close:hover {
+  color: #e74c3c;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .magnific-img {
+    width: 45%;
+  }
+}
+
+@media (max-width: 480px) {
+  .magnific-img {
+    width: 100%;
+  }
+}
+
+/* --- DIZAJN ZA UPLOAD I OCJENJIVANJE FOTOGRAFIJA --- */
+
+.upload-section {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #e1e8ed;
+    margin-bottom: 40px;
+    text-align: center;
+}
+.upload-section h3 {
+    margin-top: 0;
+    color: #2c3e50;
+}
+.upload-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.upload-form input[type="file"] {
+    padding: 10px;
+    background: white;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+.upload-form button {
+    background: #2ecc71;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.upload-form button:hover {
+    background: #27ae60;
+}
+
+/* Poruke sustava */
+.msg {
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+.success-msg { background: #d4edda; color: #155724; }
+.error-msg { background: #f8d7da; color: #721c24; }
+
+/* Kontejner kartice za sliku i ocjene ispod nje */
+.magnific-img-card {
+    width: 30%;
+    min-width: 250px;
+    background: white;
+    border-radius: 10px;
+    padding-bottom: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    border: 1px solid #eaeaea;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Modificiramo širinu samog elementa unutar nove kartice */
+.magnific-img-card .magnific-img {
+    width: 100%;
+}
+
+/* Rejting kutija (IMDb stil) */
+.rating-box {
+    padding: 15px 10px 0 10px;
+    text-align: center;
+}
+.imdb-rating {
+    font-size: 16px;
+    color: #2c3e50;
+    margin-bottom: 8px;
+}
+.star-gold {
+    color: #f1c40f;
+    font-size: 18px;
+}
+.votes-count {
+    font-size: 12px;
+    color: #7f8c8d;
+}
+
+/* Interaktivni gumbi za zvjezdice */
+.stars {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+}
+.star-btn {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #cccccc;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.1s;
+    padding: 0 4px;
+}
+.star-btn:hover {
+    transform: scale(1.2);
+    color: #f39c12;
+}
+.star-btn.active {
+    color: #f1c40f; /* Obojana zvjezdica ako je korisnik ocijenio */
+}
+
+/* Prilagodba responzivnosti za nove kartice */
+@media (max-width: 768px) {
+    .magnific-img-card { width: 45%; }
+}
+@media (max-width: 480px) {
+    .magnific-img-card { width: 100%; }
+}

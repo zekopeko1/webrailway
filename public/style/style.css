@@ -1,0 +1,577 @@
+/* ==========================================================================
+   0. HEADER, NAVIGACIJA I FOOTER STILOVI
+   ========================================================================== */
+header {
+    background-color: #2c3e50;
+    color: #ffffff;
+    padding: 30px 20px;
+    text-align: center;
+    border-bottom: 4px solid #3498db;
+}
+
+header h1 {
+    color: #ffffff !important;
+    margin-bottom: 0 !important;
+    font-size: 2rem;
+}
+
+/* Navigacijska traka */
+nav {
+    background-color: #34495e;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+}
+
+.nav-links a {
+    display: block;
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 15px 20px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+}
+
+.nav-links a:hover {
+    background-color: #2c3e50;
+    color: #ffffff;
+}
+
+/* Sakrij checkbox za mobilni izbornik na desktopu */
+#menu-toggle {
+    display: none;
+}
+
+.hamburger {
+    display: none;
+    color: #fff;
+    font-size: 28px;
+    padding: 10px 0;
+    cursor: pointer;
+}
+
+/* Stilovi za Footer */
+footer {
+    background-color: #2c3e50;
+    color: #bdc3c7;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+    font-size: 0.9rem;
+    border-top: 1px solid #34495e;
+}
+
+
+/* ==========================================================================
+   1. OSNOVNI STILOVI I RESET
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+}
+
+.main-container {
+    max-width: 1300px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+h2, h3 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+/* ==========================================================================
+   2. NAVIGACIJA I GLAVNI GUMBI
+   ========================================================================== */
+.navigation-wrapper {
+    margin-bottom: 25px;
+}
+
+.btn-manage-playlists {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #3498db;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-manage-playlists:hover {
+    background-color: #2980b9;
+}
+
+.access-denied {
+    background: #fff;
+    padding: 40px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    max-width: 500px;
+    margin: 100px auto;
+}
+
+.access-denied .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #3498db;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   3. OBAVIJESTI I UPOZORENJA (ALERTS)
+   ========================================================================== */
+.alert {
+    padding: 15px 20px;
+    margin-bottom: 25px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.alert.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert.warning {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+.warning-actions {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.btn-confirm-yes, .btn-confirm-no {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-confirm-yes { background-color: #ffc107; color: #212529; }
+.btn-confirm-yes:hover { background-color: #e0a800; }
+.btn-confirm-no { background-color: #6c757d; color: #fff; }
+.btn-confirm-no:hover { background-color: #5a6268; }
+
+
+/* ==========================================================================
+   4. FILTERI (COMPACT INLINE DESIGN)
+   ========================================================================== */
+.filters-inline {
+    background: #ffffff;
+    padding: 12px 16px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 30px;
+    border: 1px solid #e2e8f0;
+}
+
+.filters-inline form {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.filters-inline select[name="genre"] {
+    width: 180px !important;
+}
+
+/* Godina izdanja - Smanjena širina */
+.filters-inline input[name="year"] {
+    width: 85px !important;
+    min-width: 85px !important;
+    max-width: 85px !important;
+}
+
+.filters-inline select[name="mood"] {
+    width: 200px !important;
+}
+
+.filters-inline select, 
+.filters-inline input[type="number"] {
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    color: #334155;
+    background-color: #f8fafc;
+    outline: none;
+    transition: all 0.15s ease;
+}
+
+.filters-inline select:focus, 
+.filters-inline input[type="number"]:focus {
+    border-color: #3498db;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.btn-inline-submit {
+    height: 38px;
+    padding: 0 20px;
+    background-color: #3498db;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.15s;
+    white-space: nowrap;
+}
+
+.btn-inline-submit:hover {
+    background-color: #2980b9;
+}
+
+.btn-inline-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 16px;
+    background-color: #e2e8f0;
+    color: #475569;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+
+.btn-inline-clear:hover {
+    background-color: #cbd5e1;
+    color: #1e293b;
+}
+
+
+/* ==========================================================================
+   5. GLAVNI DVODIJELNI LAYOUT (TABLICA + ASIDE POKRAJ)
+   ========================================================================== */
+.content-wrapper {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    width: 100%;
+}
+
+.music-list {
+    flex: 1 1 0;
+    min-width: 0;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+aside.personal-playlist {
+    flex: 0 0 340px;
+    width: 340px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+} 
+
+.text-left {
+    text-align: left;
+}
+
+
+/* ==========================================================================
+   6. TABLICE I FORME UNUTAR TABLICE
+   ========================================================================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+}
+
+th, td {
+    padding: 14px 20px;
+    text-align: left;
+    border-bottom: 2px solid #e2e8f0;
+    font-size: 0.95rem;
+}
+
+/* Dodavanje vertikalnih razdjelnika između stupaca */
+th:not(:last-child), 
+td:not(:last-child) {
+    border-right: 1px solid #e2e8f0; /* Svijetlo sivi okomiti obrub između stupaca */
+}
+
+th {
+    background-color: #f1f5f9; /* Malo tamnija nijansa sive za zaglavlje (prije je bila #f8fafc) */
+    color: #1e293b; /* Tamniji, čitljiviji tekst */
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+/* Alternirajuća boja redova (Zebra efekt) za još bolju preglednost */
+tr:nth-child(even) {
+    background-color: #f8fafc; 
+}
+
+tr:hover {
+    background-color: #f1f5f9; /* Efekt prelaska mišem sada malo bolje ističe red */
+}
+
+.add-song-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 220px;
+}
+
+.select-playlist, .select-view-playlist {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    background-color: #fff;
+    font-size: 0.9rem;
+}
+
+.input-new-playlist {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    margin-top: 2px;
+}
+
+.btn-add-submit {
+    background-color: #2ecc71;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: background 0.2s;
+}
+
+.btn-add-submit:hover {
+    background-color: #27ae60;
+}
+
+.btn-text-remove {
+    background: none;
+    border: none;
+    color: #e74c3c;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 4px 8px;
+    transition: color 0.2s;
+}
+
+.btn-text-remove:hover {
+    color: #c0392b;
+    text-decoration: underline;
+}
+
+
+/* --- LOGIN / REGISTER FORMA STILOVI --- */
+
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 200px); /* Centriranje forme na sredinu ekrana ovisno o headeru */
+    padding: 20px;
+    background-color: #f5f6fa;
+}
+
+.login-box {
+    background: #ffffff;
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.login-box h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #2c3e50;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* Stilovi za input polja */
+.input-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    margin-bottom: 8px;
+    color: #34495e;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.input-group input {
+    padding: 12px 15px;
+    border: 2px solid #dcdde1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.input-group input:focus {
+    border-color: #3498db; /* Plavi obrub na klik */
+}
+
+/* Gumb za prijavu */
+.btn-login {
+    width: 100%;
+    padding: 13px;
+    background-color: #3498db;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    margin-top: 10px;
+}
+
+.btn-login:hover {
+    background-color: #2980b9;
+}
+
+.btn-login:active {
+    transform: scale(0.98);
+}
+
+/* Poruka o pogrešci */
+.error-message {
+    background-color: #fab1a0;
+    color: #d63031;
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 5px solid #d63031;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Link na dnu za prebacivanje na registraciju */
+.auth-switch {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #7f8c8d;
+}
+
+.auth-switch a {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================================================================
+   7. RESPONZIVNOST (MOBITELI I TABLETI)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .content-wrapper {
+        flex-direction: column !important;
+        align-items: stretch;
+    }
+
+    aside.personal-playlist {
+        width: 100%;
+        flex: 1;
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .filters-inline form {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    
+    .filters-inline select[name="genre"],
+    .filters-inline input[type="number"],
+    .filters-inline select[name="mood"],
+    .btn-inline-submit,
+    .btn-inline-clear {
+        width: 100% !important;
+    }
+
+    .music-list {
+        overflow-x: auto;
+    }
+}

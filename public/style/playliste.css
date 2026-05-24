@@ -1,0 +1,206 @@
+/* ACCESS DENIED */
+.access-denied {
+    text-align: center;
+    padding: 50px;
+    font-family: sans-serif;
+}
+
+.access-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.access-btn-login {
+    background: #3498db;
+}
+
+.access-btn-register {
+    background: #2ecc71;
+}
+
+/* FORME */
+.inline-edit-form {
+    margin-bottom: 10px;
+}
+
+.input-table-edit {
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.btn-table-save {
+    padding: 6px 12px;
+    background: #3498db;
+    border: none;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-table-save:hover {
+    background: #2980b9;
+}
+
+/* LISTA PJESAMA */
+.playlist-songs-list {
+    margin-top: 8px;
+    padding-left: 5px;
+}
+
+.playlist-song-ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.btn-remove-song {
+    background: none;
+    border: none;
+    color: #e74c3c;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 2px 6px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.btn-remove-song:hover {
+    color: #c0392b;
+}
+
+.playlist-song-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+    background: #fcfcfc;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border-left: 3px solid #3498db;
+}
+
+.playlist-song-item span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.remove-song-form {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.empty-playlist {
+    font-style: italic;
+    color: #aaa;
+    font-size: 0.85rem;
+}
+
+/* TABLICA */
+.text-center-bold {
+    text-align: center;
+    font-weight: bold;
+    vertical-align: top;
+    padding-top: 15px;
+}
+
+.text-center-top {
+    text-align: center;
+    vertical-align: top;
+    padding-top: 15px;
+}
+
+/* --- UNIFICIRANI RASPODJEL PLAYLISTE (JEDAN STUPAC) --- */
+.unified-table th, 
+.unified-table td {
+    border-right: none !important; /* Trajno uklanja vertikalne crte iz globalnog CSS-a */
+    padding: 20px !important;
+}
+
+.playlist-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background-color: #f8fafc;
+    padding: 12px 16px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 12px;
+}
+
+.inline-edit-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-grow: 1;
+}
+
+.input-table-edit {
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: #334155;
+    background-color: #ffffff;
+    height: 38px;
+    max-width: 300px;
+    flex-grow: 1;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-table-edit:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+}
+
+/* Brojač u zagradama pokraj imena */
+.songs-counter-badge {
+    font-weight: bold;
+    color: #34495e;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+.delete-playlist-inline-form {
+    display: inline-flex;
+}
+
+/* Prilagodba za mobilne ekrane */
+@media (max-width: 768px) {
+    .playlist-header-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .inline-edit-form {
+        width: 100%;
+    }
+
+    .input-table-edit {
+        max-width: 100%;
+    }
+
+    .btn-table-delete {
+        width: 100%;
+        text-align: center;
+    }
+}
